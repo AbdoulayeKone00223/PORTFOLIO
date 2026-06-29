@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Abdoulaye Beydi Koné — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script>
+  // Initialisation immédiate du thème et de la langue pour éviter le flash
+  const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+  if (savedTheme === 'light') {
+    document.documentElement.classList.add('light-theme');
+  }
+  const savedLang = localStorage.getItem('portfolio-lang') || 'fr';
+  document.documentElement.setAttribute('lang', savedLang);
+</script>
+<style>
+  :root {
+    --bg: #0b0f19; /* Deep, modern slate navy background */
+    --bg2: #111827; /* Tailwind Gray 900 for dark accents */
+    --bg3: #1f2937; /* Tailwind Gray 800 for card backgrounds */
+    --accent: #00e5ff; /* Brighter high-contrast cyan */
+    --accent2: #8b5cf6; /* Violet 500 */
+    --accent3: #10b981; /* Emerald 500 */
+    --text: #ffffff; /* Blanc pur pour un contraste saisissant */
+    --text2: #f8fafc; /* Blanc cassé ultra-lumineux pour une lisibilité maximale */
+    --border: rgba(99, 102, 241, 0.15); /* Indigo tinted border */
+    --card: rgba(17, 24, 39, 0.85); /* Slightly translucent cards */
+    --btn-primary-bg: var(--accent);
+    --btn-primary-text: #000000;
+  }
+
+  /* ── THÈME CLAIR (HYBRIDE) ── */
+  html.light-theme {
+    --bg: #f8fafc; /* Soft off-white/slate */
+    --bg2: #f1f5f9; /* Slate 100 */
+    --bg3: #ffffff; /* Pure white card backgrounds */
+    --accent: #0f172a; /* Slate 900 for high-contrast accents */
+    --accent2: #6d28d9; /* Violet 700 */
+    --accent3: #059669; /* Emerald 600 */
+    --text: #0a0f1d; /* Bleu nuit très foncé pour un contraste maximal sur fond clair */
+    --text2: #0f172a; /* Bleu nuit ardoise foncé pour la lisibilité des paragraphes */
+    --border: rgba(99, 102, 241, 0.12); /* Indigo border tint */
+    --card: rgba(255, 255, 255, 0.85); /* Translucent white card */
+    --btn-primary-bg: #0f172a;
+    --btn-primary-text: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--bg);
+    /* Subtle, premium glowing background gradients for SaaS-like visual feel */
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(0, 229, 255, 0.04) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.04) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  html.light-theme body {
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(0, 229, 255, 0.05) 0px, transparent 50%);
+  }
+
+  /* ── NOISE TEXTURE REMOVED FOR SHARPER TEXT READABILITY ── */
+
+  /* ── LANGUAGE SWITCHING ── */
+  html[lang="en"] .lang-fr { display: none !important; }
+  html[lang="fr"] .lang-en { display: none !important; }
+
+  /* ── NAV DESIGN SYSTEM OVERRIDES ── */
+  html.light-theme nav {
+    background: rgba(248, 250, 252, 0.85);
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .control-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.45rem 0.75rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    transition: all 0.2s;
+    outline: none;
+    user-select: none;
+  }
+  .control-btn:hover {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+  }
+  .control-btn:active {
+    transform: translateY(0);
+  }
+  html.light-theme .control-btn {
+    background: rgba(15, 23, 42, 0.04);
+  }
+  html.light-theme .control-btn:hover {
+    background: rgba(15, 23, 42, 0.08);
+    border-color: var(--accent2);
+  }
+  
+  /* ── LIGHT THEME COMPONENTS OVERRIDES ── */
+  html.light-theme .photo-frame::after {
+    border-color: rgba(99, 102, 241, 0.2);
+  }
+  html.light-theme .timeline::before {
+    background: linear-gradient(to bottom, var(--accent2), transparent);
+  }
+  html.light-theme .skill-bar-fill {
+    background: linear-gradient(90deg, var(--accent2), var(--accent3));
+  }
+  html.light-theme .project-tag {
+    background: rgba(109, 40, 217, 0.06);
+    border: 1px solid rgba(109, 40, 217, 0.15);
+    color: var(--accent2);
+  }
+  html.light-theme .btn-primary:hover:not(:disabled) {
+    background: #1e293b;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+  }
+  html.light-theme .btn-outline {
+    border-color: var(--accent2);
+    color: var(--accent2);
+  }
+  html.light-theme .btn-outline:hover:not(:disabled) {
+    background: rgba(109, 40, 217, 0.04);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(8,12,16,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding: 8rem 2.5rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-text { z-index: 1; }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem; height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+  h1 span { color: var(--accent); }
+  .typewriter-wrap {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: var(--text2);
+    margin-bottom: 1.8rem;
+    min-height: 1.5rem;
+  }
+  .typewriter-wrap span { color: var(--accent3); }
+  #cursor {
+    display: inline-block;
+    width: 2px; height: 1em;
+    background: var(--accent);
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text2);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.75rem 1.8rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border: none;
+  }
+  .btn-primary:hover:not(:disabled) { background: #00b8e6; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,212,255,0.3); }
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .btn-outline:hover:not(:disabled) { background: rgba(0,212,255,0.08); transform: translateY(-2px); }
+
+  /* ── HERO PHOTO ── */
+  .hero-photo {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .photo-frame {
+    position: relative;
+    width: 340px;
+    max-width: calc(100% - 16px);
+    aspect-ratio: 340 / 420;
+  }
+  .photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 12px;
+    position: relative; z-index: 2;
+    filter: grayscale(10%);
+    transition: filter 0.3s;
+  }
+  .photo-frame:hover img { filter: grayscale(0%); }
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 14px;
+    z-index: 1;
+  }
+  .photo-frame::after {
+    content: '';
+    position: absolute;
+    top: 16px; left: 16px;
+    width: 100%; height: 100%;
+    border: 2px solid rgba(0,212,255,0.2);
+    border-radius: 12px;
+    z-index: 0;
+  }
+  .status-badge {
+    position: absolute;
+    bottom: -16px; left: 50%; transform: translateX(-50%);
+    background: var(--bg2);
+    border: 1px solid var(--accent3);
+    color: var(--accent3);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    z-index: 3;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    background: var(--accent3);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 80px;
+  }
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── À PROPOS ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--text2);
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+    font-size: 0.97rem;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .stat-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .stat-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text2); }
+  .soft-skills { margin-top: 2rem; }
+  .soft-skills h3 { font-size: 1rem; margin-bottom: 1rem; color: var(--text2); font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .tag {
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    background: var(--bg3);
+    transition: all 0.2s;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── COMPÉTENCES ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-category {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.6rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-category:hover { border-color: var(--accent2); transform: translateY(-4px); }
+  .skill-cat-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .skill-bar-item { margin-bottom: 1rem; }
+  .skill-bar-header { display: flex; justify-content: space-between; margin-bottom: 0.35rem; }
+  .skill-name { font-size: 0.85rem; }
+  .skill-pct { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text2); }
+  .skill-bar-track {
+    height: 4px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0;
+    transition: width 1s ease;
+  }
+
+  /* ── FORMATION ── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.35rem; top: 0.3rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.2);
+  }
+  .timeline-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+  .timeline-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .timeline-sub { font-size: 0.875rem; color: var(--text2); }
+
+  /* ── EXPÉRIENCE ── */
+  .exp-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color 0.2s;
+  }
+  .exp-card:hover { border-color: var(--accent3); }
+  .exp-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 1rem; }
+  .exp-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .exp-company { color: var(--accent3); font-size: 0.9rem; font-weight: 500; }
+  .exp-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text2);
+    background: var(--bg2);
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .exp-tasks { list-style: none; }
+  .exp-tasks li {
+    font-size: 0.9rem;
+    color: var(--text2);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: start; gap: 0.8rem;
+    line-height: 1.6;
+  }
+  .exp-tasks li::before { content: '▸'; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+  .highlight-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.3);
+    color: var(--accent3);
+    font-size: 0.78rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    margin-top: 1rem;
+  }
+
+  /* ── PROJETS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; }
+  .project-icon { font-size: 1.8rem; }
+  .project-links { display: flex; gap: 0.5rem; }
+  .project-link {
+    color: var(--text2); text-decoration: none;
+    font-size: 0.8rem; padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border); border-radius: 4px;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 0.3rem;
+  }
+  .project-link:hover { color: var(--accent); border-color: var(--accent); }
+  .project-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .project-context { font-size: 0.78rem; color: var(--accent2); font-family: 'JetBrains Mono', monospace; margin-bottom: 0.8rem; }
+  .project-desc { font-size: 0.875rem; color: var(--text2); line-height: 1.7; margin-bottom: 1.2rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-tag {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.7rem;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 3px;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .award-badge {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    font-size: 0.72rem;
+    color: #f59e0b;
+    margin-top: 0.8rem;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-info h3 { font-size: 1.4rem; margin-bottom: 1rem; }
+  .contact-info p { color: var(--text2); line-height: 1.8; margin-bottom: 2rem; font-size: 0.95rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .contact-item:hover { border-color: var(--accent); transform: translateX(4px); }
+  .contact-item-icon { font-size: 1.2rem; width: 20px; text-align: center; }
+  .contact-item-text { font-size: 0.875rem; }
+  .contact-item-label { font-size: 0.72rem; color: var(--text2); font-family: 'JetBrains Mono', monospace; }
+
+  /* ── FORM ── */
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.8rem; color: var(--text2); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em; }
+  .form-group input,
+  .form-group textarea {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { min-height: 120px; }
+  #form-success {
+    display: none;
+    color: var(--accent3);
+    font-size: 0.875rem;
+    padding: 0.8rem;
+    border: 1px solid var(--accent3);
+    border-radius: 6px;
+    background: rgba(16,185,129,0.05);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem;
+    text-align: center;
+    color: var(--text2);
+    font-size: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  footer span { color: var(--accent); }
+
+  /* ── FADE IN ── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 992px) {
+    body { padding-bottom: 5.5rem; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 3rem; }
+    .hero-photo { order: -1; justify-content: center; }
+    .photo-frame {
+      width: 280px;
+      max-width: calc(100% - 12px);
+      aspect-ratio: 340 / 420;
+    }
+    .photo-frame::after {
+      top: 12px; left: 12px;
+    }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .bottom-nav { display: flex; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 2rem; }
+    .photo-frame {
+      width: 230px;
+    }
+    .projects-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; }
+    .btn { justify-content: center; }
+  }
+
+  /* ── BOTTOM NAV (MOBILE & TABLET) ── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 450px;
+    background: rgba(11, 15, 25, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.6rem 0.5rem;
+    display: none;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.3s, border-color 0.3s, transform 0.3s, opacity 0.3s;
+  }
+
+  html.light-theme .bottom-nav {
+    background: rgba(248, 250, 252, 0.85);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  }
+
+  .bottom-nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text2);
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: color 0.25s, transform 0.2s;
+    flex: 1;
+    text-align: center;
+  }
+
+  .bottom-nav-icon {
+    font-size: 1.15rem;
+    margin-bottom: 0.15rem;
+    transition: transform 0.2s;
+  }
+
+  .bottom-nav-label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+
+  .bottom-nav-link:hover,
+  .bottom-nav-link.active {
+    color: var(--accent);
+  }
+
+  .bottom-nav-link.active .bottom-nav-icon {
+    transform: scale(1.2) translateY(-2px);
+  }
+
+  .bottom-nav-link.active .bottom-nav-label {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Abdoulaye Beydi Koné</div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about"><span class="lang-fr">À propos</span><span class="lang-en">About</span></a></li>
+      <li><a href="#skills"><span class="lang-fr">Compétences</span><span class="lang-en">Skills</span></a></li>
+      <li><a href="#formation"><span class="lang-fr">Formation</span><span class="lang-en">Education</span></a></li>
+      <li><a href="#experience"><span class="lang-fr">Expérience</span><span class="lang-en">Experience</span></a></li>
+      <li><a href="#projects"><span class="lang-fr">Projets</span><span class="lang-en">Projects</span></a></li>
+      <li><a href="#contact"><span class="lang-fr">Contact</span><span class="lang-en">Contact</span></a></li>
+    </ul>
+    <div class="nav-controls">
+      <button id="lang-toggle" class="control-btn" onclick="toggleLanguage()" aria-label="Changer de langue">
+        🌐 <span class="lang-text">FR</span>
+      </button>
+      <button id="theme-toggle" class="control-btn" onclick="toggleTheme()" aria-label="Changer de thème">
+        🌙
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- BOTTOM NAV (MOBILE & TABLET) -->
+<nav class="bottom-nav">
+  <a href="#about" class="bottom-nav-link">
+    <span class="bottom-nav-icon">👤</span>
+    <span class="bottom-nav-label">
+      <span class="lang-fr">Profil</span>
+      <span class="lang-en">About</span>
+    </span>
+  </a>
+  <a href="#skills" class="bottom-nav-link">
+    <span class="bottom-nav-icon">⚡</span>
+    <span class="bottom-nav-label">
+      <span class="lang-fr">Skills</span>
+      <span class="lang-en">Skills</span>
+    </span>
+  </a>
+  <a href="#formation" class="bottom-nav-link">
+    <span class="bottom-nav-icon">🎓</span>
+    <span class="bottom-nav-label">
+      <span class="lang-fr">Études</span>
+      <span class="lang-en">Edu</span>
+    </span>
+  </a>
+  <a href="#experience" class="bottom-nav-link">
+    <span class="bottom-nav-icon">💼</span>
+    <span class="bottom-nav-label">
+      <span class="lang-fr">Exp.</span>
+      <span class="lang-en">Exp.</span>
+    </span>
+  </a>
+  <a href="#projects" class="bottom-nav-link">
+    <span class="bottom-nav-icon">📂</span>
+    <span class="bottom-nav-label">
+      <span class="lang-fr">Projets</span>
+      <span class="lang-en">Projects</span>
+    </span>
+  </a>
+  <a href="#contact" class="bottom-nav-link">
+    <span class="bottom-nav-icon">✉</span>
+    <span class="bottom-nav-label">
+      <span class="lang-fr">Contact</span>
+      <span class="lang-en">Contact</span>
+    </span>
+  </a>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-text fade-in">
+    <div class="hero-eyebrow">Bamako, Mali</div>
+    <h1>Abdoulaye<br/><span>Beydi Koné</span></h1>
+    <div class="typewriter-wrap">
+      &gt; <span id="typewriter"></span><span id="cursor"></span>
+    </div>
+    <p class="hero-desc">
+      <span class="lang-fr">
+        Étudiant en Bachelor Informatique & Gestion à l'IAM Bamako, 
+        passionné par la cybersécurité et les réseaux informatiques. 
+        Secrétaire Général de l'AGE, développeur web et futur ingénieur réseau.
+      </span>
+      <span class="lang-en">
+        IT & Management Bachelor student at IAM Bamako, 
+        passionate about cybersecurity and computer networks. 
+        General Secretary of the AGE student union, web developer and future network engineer.
+      </span>
+    </p>
+    <div class="hero-btns">
+      <a href="https://export-download.canva.com/pxmRU/DAHN_LpxmRU/12/0-6663583607371624267.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260629%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260629T092112Z&X-Amz-Expires=46386&X-Amz-Signature=8687fa99123bd1e8b88d07f25b243893843ea33e27b9454abd33fc9b566842c6&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%2A%3DUTF-8%27%27%2520blue%2520professional%2520modern%2520CV%2520resume.pdf&response-expires=Mon%2C%2029%20Jun%202026%2022%3A14%3A18%20GMT" class="btn btn-primary" download>
+        <span class="lang-fr">⬇ Télécharger CV</span>
+        <span class="lang-en">⬇ Download CV</span>
+      </a>
+      <a href="#contact" class="btn btn-outline">
+        <span class="lang-fr">✉ Me contacter</span>
+        <span class="lang-en">✉ Contact me</span>
+      </a>
+      <a href="https://www.linkedin.com/in/abdoulaye-beydi-kone-53b8b9364/" target="_blank" class="btn btn-outline">
+        LinkedIn ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-photo fade-in" style="transition-delay:0.2s">
+    <div class="photo-frame">
+      <img src="image.jpeg" alt="Abdoulaye Beydi Koné"/>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span class="lang-fr">Disponible pour opportunités</span>
+        <span class="lang-en">Available for opportunities</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- À PROPOS -->
+<section id="about">
+  <div class="section-label">
+    <span class="lang-fr">01 — À propos</span>
+    <span class="lang-en">01 — About</span>
+  </div>
+  <h2>
+    <span class="lang-fr">Qui suis-je ?</span>
+    <span class="lang-en">Who am I?</span>
+  </h2>
+  <div class="about-grid fade-in">
+    <div class="about-text">
+      <div class="lang-fr">
+        <p>
+          Étudiant en Licence 2 — Bachelor Informatique et Gestion à l'Institut Africain de Management (IAM Bamako, Mali), 
+          je suis passionné par la cybersécurité, les réseaux et le développement web.
+        </p>
+        <p>
+          Depuis mars 2026, j'occupe le poste de <strong>Secrétaire Général</strong> de l'Assemblée Générale des Étudiants (AGE), 
+          une expérience qui m'a permis de renforcer mes compétences en leadership, gestion du stress et travail d'équipe.
+        </p>
+        <p>
+          Mon parcours mêle théorie académique (modules CCNA, réseaux, commutation) et pratique réelle 
+          à travers des stages, projets primés et missions freelance pour des clients satisfaits.
+        </p>
+      </div>
+      <div class="lang-en">
+        <p>
+          As a second-year student pursuing a Bachelor's in IT & Management at the African Institute of Management (IAM Bamako, Mali), 
+          I am deeply passionate about cybersecurity, networking, and web development.
+        </p>
+        <p>
+          Since March 2026, I have served as the <strong>General Secretary</strong> of the General Students' Assembly (AGE), 
+          an experience that has allowed me to develop strong leadership, stress management, and teamwork skills.
+        </p>
+        <p>
+          My educational journey combines academic theory (CCNA modules, networking, switching) with real-world practice 
+          through internships, award-winning academic projects, and freelance assignments.
+        </p>
+      </div>
+      
+      <div class="soft-skills">
+        <h3>
+          <span class="lang-fr">Soft skills</span>
+          <span class="lang-en">Soft skills</span>
+        </h3>
+        <div class="tags">
+          <span class="tag"><span class="lang-fr">Gestion du stress</span><span class="lang-en">Stress Management</span></span>
+          <span class="tag"><span class="lang-fr">Travail d'équipe</span><span class="lang-en">Teamwork</span></span>
+          <span class="tag"><span class="lang-fr">Leadership</span><span class="lang-en">Leadership</span></span>
+          <span class="tag"><span class="lang-fr">Organisation</span><span class="lang-en">Organization</span></span>
+          <span class="tag"><span class="lang-fr">Communication</span><span class="lang-en">Communication</span></span>
+          <span class="tag"><span class="lang-fr">Adaptabilité</span><span class="lang-en">Adaptability</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-label">
+          <span class="lang-fr">Projets scolaires<br/>primés mention TB</span>
+          <span class="lang-en">Award-winning school<br/>projects (Highest Honors)</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-label">
+          <span class="lang-fr">Clients satisfaits<br/>en freelance</span>
+          <span class="lang-en">Satisfied freelance<br/>clients</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2 <span class="lang-fr">mois</span><span class="lang-en">months</span></div>
+        <div class="stat-label">
+          <span class="lang-fr">Stage professionnel<br/>CAMED.SA</span>
+          <span class="lang-en">Professional internship<br/>at CAMED.SA</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">AGE</div>
+        <div class="stat-label">
+          <span class="lang-fr">Secrétaire Général<br/>depuis mars 2026</span>
+          <span class="lang-en">General Secretary<br/>since March 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="skills" style="background: linear-gradient(to bottom, transparent, rgba(13,17,23,0.3), transparent);">
+  <div class="section-label">
+    <span class="lang-fr">02 — Compétences</span>
+    <span class="lang-en">02 — Skills</span>
+  </div>
+  <h2>
+    <span class="lang-fr">Stack technique</span>
+    <span class="lang-en">Technical Stack</span>
+  </h2>
+  <div class="skills-grid fade-in">
+
+    <div class="skill-category">
+      <div class="skill-cat-title">
+        <span class="lang-fr">🌐 Réseaux</span>
+        <span class="lang-en">🌐 Networking</span>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header">
+          <span class="skill-name">
+            <span class="lang-fr">Protocoles réseau (CCNA 1)</span>
+            <span class="lang-en">Network Protocols (CCNA 1)</span>
+          </span>
+          <span class="skill-pct">65%</span>
+        </div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-name">Cisco Packet Tracer</span><span class="skill-pct">70%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header">
+          <span class="skill-name">
+            <span class="lang-fr">Configuration réseau</span>
+            <span class="lang-en">Network Configuration</span>
+          </span>
+          <span class="skill-pct">60%</span>
+        </div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="60"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-name">Wireshark</span><span class="skill-pct">30%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="30"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-cat-title">
+        <span class="lang-fr">💻 Développement Web</span>
+        <span class="lang-en">💻 Web Development</span>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-name">HTML / CSS</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-name">JavaScript</span><span class="skill-pct">75%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-name">Laravel (PHP)</span><span class="skill-pct">65%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-name">SQL Server</span><span class="skill-pct">60%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="60"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-cat-title">
+        <span class="lang-fr">🛠️ Outils & Langages</span>
+        <span class="lang-en">🛠️ Tools & Languages</span>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-name">Java</span><span class="skill-pct">55%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="55"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-name">Python</span><span class="skill-pct">45%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="45"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header">
+          <span class="skill-name">
+            <span class="lang-fr">UML (modélisation)</span>
+            <span class="lang-en">UML (Modeling)</span>
+          </span>
+          <span class="skill-pct">60%</span>
+        </div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="60"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header">
+          <span class="skill-name">
+            <span class="lang-fr">Excel avancé</span>
+            <span class="lang-en">Advanced Excel</span>
+          </span>
+          <span class="skill-pct">80%</span>
+        </div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="formation">
+  <div class="section-label">
+    <span class="lang-fr">03 — Formation</span>
+    <span class="lang-en">03 — Education</span>
+  </div>
+  <h2>
+    <span class="lang-fr">Parcours académique</span>
+    <span class="lang-en">Academic Path</span>
+  </h2>
+  <div class="timeline fade-in">
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <span class="lang-fr">2024 — En cours</span>
+        <span class="lang-en">2024 — Present</span>
+      </div>
+      <div class="timeline-title">
+        <span class="lang-fr">Licence 2 — Bachelor Informatique & Gestion</span>
+        <span class="lang-en">Licence 2 — Bachelor IT & Management</span>
+      </div>
+      <div class="timeline-sub">
+        <span class="lang-fr">Institut Africain de Management (IAM) — Bamako, Mali</span>
+        <span class="lang-en">African Institute of Management (IAM) — Bamako, Mali</span>
+      </div>
+      <div class="tags" style="margin-top:0.8rem">
+        <span class="tag">CCNA 1</span>
+        <span class="tag">
+          <span class="lang-fr">Réseaux Informatiques</span>
+          <span class="lang-en">Computer Networks</span>
+        </span>
+        <span class="tag">
+          <span class="lang-fr">Commutation de Base</span>
+          <span class="lang-en">Basic Switching</span>
+        </span>
+        <span class="tag">
+          <span class="lang-fr">Base de données</span>
+          <span class="lang-en">Databases</span>
+        </span>
+        <span class="tag">
+          <span class="lang-fr">Développement Web</span>
+          <span class="lang-en">Web Development</span>
+        </span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2024</div>
+      <div class="timeline-title">
+        <span class="lang-fr">Baccalauréat — Série Sciences</span>
+        <span class="lang-en">High School Diploma — Science Track</span>
+      </div>
+      <div class="timeline-sub">
+        <span class="lang-fr">Lycée Privé Cheick Modibo Diarra — Ségou, Mali</span>
+        <span class="lang-en">Cheick Modibo Diarra Private High School — Ségou, Mali</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPÉRIENCE -->
+<section id="experience">
+  <div class="section-label">
+    <span class="lang-fr">04 — Expérience</span>
+    <span class="lang-en">04 — Experience</span>
+  </div>
+  <h2>
+    <span class="lang-fr">Expérience professionnelle</span>
+    <span class="lang-en">Professional Experience</span>
+  </h2>
+  <div class="exp-card fade-in">
+    <div class="exp-header">
+      <div>
+        <div class="exp-title">
+          <span class="lang-fr">Stagiaire Informatique</span>
+          <span class="lang-en">IT Intern</span>
+        </div>
+        <div class="exp-company">CAMED.SA — Bamako, Mali</div>
+      </div>
+      <div class="exp-date">
+        <span class="lang-fr">2 mois • 2025</span>
+        <span class="lang-en">2 months • 2025</span>
+      </div>
+    </div>
+    <p style="color:var(--text2);font-size:0.875rem;margin-bottom:1.2rem;line-height:1.7;">
+      <span class="lang-fr">
+        Société anonyme malienne spécialisée dans la distribution en gros de médicaments essentiels, 
+        produits pharmaceutiques et consommables médicaux. Intervention dans les départements Informatique et Magasin.
+      </span>
+      <span class="lang-en">
+        Malian pharmaceutical company specializing in the wholesale distribution of essential medicines, 
+        pharmaceutical products, and medical supplies. Worked in the IT and Warehouse departments.
+      </span>
+    </p>
+    <ul class="exp-tasks">
+      <li>
+        <span class="lang-fr">Configuration et assistance réseau interne — connexion des postes au réseau d'entreprise</span>
+        <span class="lang-en">Internal network configuration and troubleshooting — connecting workstations to the corporate network</span>
+      </li>
+      <li>
+        <span class="lang-fr">Maîtrise du logiciel <strong>G Pharma</strong> : réapprovisionnement, validation de commandes, création de comptes extranet clients</span>
+        <span class="lang-en">Proficiency in <strong>G Pharma</strong> software: replenishment, order validation, customer extranet account management</span>
+      </li>
+      <li>
+        <span class="lang-fr">Support bureautique complet : impression, scan, dépannage quotidien des équipements</span>
+        <span class="lang-en">Comprehensive desktop support: printing, scanning, daily hardware troubleshooting</span>
+      </li>
+      <li>
+        <span class="lang-fr">Création d'un fichier Excel de 6 feuilles recensant <strong>+100 clients</strong> avec leurs accès et informations de pharmacie</span>
+        <span class="lang-en">Creation of a 6-sheet Excel database referencing <strong>+100 clients</strong> with credentials and pharmacy info</span>
+      </li>
+      <li>
+        <span class="lang-fr">Dépannage informatique quotidien et résolution d'incidents techniques</span>
+        <span class="lang-en">Daily IT support and technical incident resolution</span>
+      </li>
+    </ul>
+    <div class="highlight-badge">
+      <span class="lang-fr">🏆 Contribution au record historique de vente journalière de CAMED.SA — Juillet 2025</span>
+      <span class="lang-en">🏆 Contributed to the historic daily sales record at CAMED.SA — July 2025</span>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem" class="exp-card fade-in">
+    <div class="exp-header">
+      <div>
+        <div class="exp-title">
+          <span class="lang-fr">Secrétaire Général</span>
+          <span class="lang-en">General Secretary</span>
+        </div>
+        <div class="exp-company">AGE — Assemblée Générale des Étudiants, IAM Bamako</div>
+      </div>
+      <div class="exp-date">
+        <span class="lang-fr">Mars 2026 — Présent</span>
+        <span class="lang-en">March 2026 — Present</span>
+      </div>
+    </div>
+    <ul class="exp-tasks">
+      <li>
+        <span class="lang-fr">Coordination et organisation des activités étudiantes</span>
+        <span class="lang-en">Coordination and organization of student activities</span>
+      </li>
+      <li>
+        <span class="lang-fr">Gestion administrative et communication officielle</span>
+        <span class="lang-en">Administrative management and official communication</span>
+      </li>
+      <li>
+        <span class="lang-fr">Développement des compétences en leadership, gestion du stress et travail d'équipe</span>
+        <span class="lang-en">Development of leadership, stress management, and teamwork skills</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projects">
+  <div class="section-label">
+    <span class="lang-fr">05 — Projets</span>
+    <span class="lang-en">05 — Projects</span>
+  </div>
+  <h2>
+    <span class="lang-fr">Réalisations</span>
+    <span class="lang-en">Projects</span>
+  </h2>
+  <div class="projects-grid fade-in">
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">📰</div>
+        <div class="project-links">
+          <span class="project-link">
+            <span class="lang-fr">École</span>
+            <span class="lang-en">School</span>
+          </span>
+        </div>
+      </div>
+      <div class="project-title">Science-News</div>
+      <div class="project-context">
+        <span class="lang-fr">// Projet scolaire • Équipe de 6 • 2025</span>
+        <span class="lang-en">// School project • Team of 6 • 2025</span>
+      </div>
+      <p class="project-desc">
+        <span class="lang-fr">Site vitrine dédié à l'actualité scientifique. Projet développé en équipe dans un contexte académique et présenté lors d'une soutenance officielle.</span>
+        <span class="lang-en">Showcase website dedicated to scientific news. Developed as a team in an academic context and presented during an official defense.</span>
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">HTML</span>
+        <span class="project-tag">CSS</span>
+        <span class="project-tag">JavaScript</span>
+        <span class="project-tag">VS Code</span>
+      </div>
+      <div class="award-badge">
+        <span class="lang-fr">🥇 Meilleur Projet — Mention Très Bien</span>
+        <span class="lang-en">🥇 Best Project — Highest Honors</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🧾</div>
+        <div class="project-links">
+          <span class="project-link">
+            <span class="lang-fr">École</span>
+            <span class="lang-en">School</span>
+          </span>
+        </div>
+      </div>
+      <div class="project-title">SmartCaisse</div>
+      <div class="project-context">
+        <span class="lang-fr">// Projet scolaire • Équipe de 3 • 2026</span>
+        <span class="lang-en">// School project • Team of 3 • 2026</span>
+      </div>
+      <p class="project-desc">
+        <span class="lang-fr">Application web de gestion de caisse et facturation pour la digitalisation des PME africaines. Système complet avec base de données intégrée.</span>
+        <span class="lang-en">Web application for cash register management and invoicing, digitizing African SMEs. Complete system with integrated database.</span>
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">Laravel</span>
+        <span class="project-tag">JavaScript</span>
+        <span class="project-tag">HTML/CSS</span>
+        <span class="project-tag">SQL Server</span>
+      </div>
+      <div class="award-badge">
+        <span class="lang-fr">🥇 Meilleur Projet — Mention Très Bien</span>
+        <span class="lang-en">🥇 Best Project — Highest Honors</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🌍</div>
+        <div class="project-links">
+          <a href="https://adventurous-lovelace-green.vercel.app/" target="_blank" class="project-link">
+            <span class="lang-fr">Voir ↗</span>
+            <span class="lang-en">View ↗</span>
+          </a>
+        </div>
+      </div>
+      <div class="project-title">Site Client #1</div>
+      <div class="project-context">
+        <span class="lang-fr">// Projet professionnel • Freelance • 2026</span>
+        <span class="lang-en">// Professional project • Freelance • 2026</span>
+      </div>
+      <p class="project-desc">
+        <span class="lang-fr">Site web réalisé pour un client dans un contexte professionnel. Livraison complète avec satisfaction client confirmée.</span>
+        <span class="lang-en">Website created for a client in a professional context. Delivered successfully with confirmed client satisfaction.</span>
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">Web</span>
+        <span class="project-tag">Freelance</span>
+        <span class="project-tag">Vercel</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">💼</div>
+        <div class="project-links">
+          <span class="project-link">Pro</span>
+        </div>
+      </div>
+      <div class="project-title">Site Client #2</div>
+      <div class="project-context">
+        <span class="lang-fr">// Projet professionnel • Freelance • 2026</span>
+        <span class="lang-en">// Professional project • Freelance • 2026</span>
+      </div>
+      <p class="project-desc">
+        <span class="lang-fr">Deuxième réalisation professionnelle en freelance. Client satisfait du résultat final livré dans les délais.</span>
+        <span class="lang-en">Second professional freelance project. Client was highly satisfied with the final result delivered on time.</span>
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">Web</span>
+        <span class="project-tag">Freelance</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">
+    <span class="lang-fr">06 — Contact</span>
+    <span class="lang-en">06 — Contact</span>
+  </div>
+  <h2>
+    <span class="lang-fr">Travaillons ensemble</span>
+    <span class="lang-en">Let's work together</span>
+  </h2>
+  <div class="contact-grid fade-in">
+    <div class="contact-info">
+      <h3>
+        <span class="lang-fr">Prenons contact 👋</span>
+        <span class="lang-en">Get in touch 👋</span>
+      </h3>
+      <p>
+        <span class="lang-fr">Disponible pour des opportunités de stage, missions freelance ou collaborations sur des projets réseau et développement web.</span>
+        <span class="lang-en">Available for internship opportunities, freelance missions, or collaborations on network and web development projects.</span>
+      </p>
+      <div class="contact-items">
+        <a href="mailto:abdoulayekon13@gmail.com" class="contact-item">
+          <span class="contact-item-icon">✉</span>
+          <div>
+            <div class="contact-item-label">EMAIL</div>
+            <div class="contact-item-text">abdoulayekon13@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+22377440547" class="contact-item">
+          <span class="contact-item-icon">📱</span>
+          <div>
+            <div class="contact-item-label">
+              <span class="lang-fr">TÉLÉPHONE</span>
+              <span class="lang-en">PHONE</span>
+            </div>
+            <div class="contact-item-text">+223 77 44 05 47</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/abdoulaye-beydi-kone-53b8b9364/" target="_blank" class="contact-item">
+          <span class="contact-item-icon">🔗</span>
+          <div>
+            <div class="contact-item-label">LINKEDIN</div>
+            <div class="contact-item-text">Abdoulaye Beydi Koné</div>
+          </div>
+        </a>
+        <div class="contact-item">
+          <span class="contact-item-icon">📍</span>
+          <div>
+            <div class="contact-item-label">
+              <span class="lang-fr">LOCALISATION</span>
+              <span class="lang-en">LOCATION</span>
+            </div>
+            <div class="contact-item-text">Bamako, Mali</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label>
+            <span class="lang-fr">NOM COMPLET</span>
+            <span class="lang-en">FULL NAME</span>
+          </label>
+          <input type="text" id="fname" placeholder="Votre nom" class="lang-fr"/>
+          <input type="text" id="fname_en" placeholder="Your name" class="lang-en"/>
+        </div>
+        <div class="form-group">
+          <label>EMAIL</label>
+          <input type="email" id="femail" placeholder="votre@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>MESSAGE</label>
+          <textarea id="fmsg" placeholder="Votre message..." class="lang-fr"></textarea>
+          <textarea id="fmsg_en" placeholder="Your message..." class="lang-en"></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="sendForm()" style="width:100%;justify-content:center;">
+          <span class="lang-fr">Envoyer le message →</span>
+          <span class="lang-en">Send Message →</span>
+        </button>
+        <div id="form-success">✅ Message envoyé ! Je vous répondrai rapidement.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <span class="lang-fr">© 2026 <span>Abdoulaye Beydi Koné</span> — Conçu & développé avec passion depuis Bamako 🇲🇱</span>
+    <span class="lang-en">© 2026 <span>Abdoulaye Beydi Koné</span> — Designed & developed with passion from Bamako 🇲🇱</span>
+  </p>
+</footer>
+
+<script>
+// ── CONFIGURATIONS ET BASCLUES (THEME / LANGUE) ──
+
+// Thème
+function initThemeControls() {
+  const themeToggle = document.getElementById('theme-toggle');
+  if (!themeToggle) return;
+  const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+  
+  if (savedTheme === 'light') {
+    themeToggle.innerHTML = '☀️';
+  } else {
+    themeToggle.innerHTML = '🌙';
+  }
+}
+
+function toggleTheme() {
+  const isLight = document.documentElement.classList.toggle('light-theme');
+  const themeToggle = document.getElementById('theme-toggle');
+  
+  if (isLight) {
+    localStorage.setItem('portfolio-theme', 'light');
+    themeToggle.innerHTML = '☀️';
+  } else {
+    localStorage.setItem('portfolio-theme', 'dark');
+    themeToggle.innerHTML = '🌙';
+  }
+}
+
+// Langue
+function initLanguageControls() {
+  const savedLang = localStorage.getItem('portfolio-lang') || 'fr';
+  const langText = document.querySelector('.lang-text');
+  if (langText) {
+    langText.textContent = savedLang.toUpperCase();
+  }
+}
+
+function toggleLanguage() {
+  const currentLang = document.documentElement.getAttribute('lang') || 'fr';
+  const newLang = currentLang === 'fr' ? 'en' : 'fr';
+  
+  document.documentElement.setAttribute('lang', newLang);
+  localStorage.setItem('portfolio-lang', newLang);
+  const langText = document.querySelector('.lang-text');
+  if (langText) {
+    langText.textContent = newLang.toUpperCase();
+  }
+  
+  // Réinitialiser le typewriter pour qu'il redémarre instantanément dans la nouvelle langue
+  const el = document.getElementById('typewriter');
+  if (el) {
+    el.textContent = '';
+    pi = 0;
+    ci = 0;
+    deleting = false;
+  }
+}
+
+// Activer l'état actif de la barre de navigation basse selon le scroll
+function initActiveNavHighlight() {
+  const sections = document.querySelectorAll('section, #hero');
+  const bottomNavLinks = document.querySelectorAll('.bottom-nav-link');
+
+  const observerOptions = {
+    root: null,
+    rootMargin: '-30% 0px -50% 0px',
+    threshold: 0
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        bottomNavLinks.forEach(link => {
+          const href = link.getAttribute('href');
+          if (href === `#${id}`) {
+            link.classList.add('active');
+          } else {
+            if (id === 'hero') {
+              link.classList.remove('active');
+            } else if (href !== '#hero') {
+              link.classList.remove('active');
+            }
+          }
+        });
+      }
+    });
+  }, observerOptions);
+
+  sections.forEach(section => observer.observe(section));
+
+  // Forcer l'activation de Contact si on est tout en bas de la page
+  window.addEventListener('scroll', () => {
+    if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50) {
+      bottomNavLinks.forEach(link => {
+        if (link.getAttribute('href') === '#contact') {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+  });
+}
+
+// Lancer les contrôles d'initialisation au chargement du DOM
+document.addEventListener('DOMContentLoaded', () => {
+  initThemeControls();
+  initLanguageControls();
+  initActiveNavHighlight();
+});
+
+
+// ── TYPEWRITER DYNAMIQUE BILINGUE ──
+const phrasesFr = [
+  "Étudiant Informatique & Gestion",
+  "Passionné Cybersécurité",
+  "Développeur Web",
+  "Futur Ingénieur Réseau",
+  "Secrétaire Général AGE"
+];
+const phrasesEn = [
+  "IT & Management Student",
+  "Cybersecurity Enthusiast",
+  "Web Developer",
+  "Future Network Engineer",
+  "AGE General Secretary"
+];
+
+let pi = 0, ci = 0, deleting = false;
+function type() {
+  const el = document.getElementById('typewriter');
+  if (!el) return;
+  
+  const currentLang = document.documentElement.getAttribute('lang') || 'fr';
+  const currentPhrases = currentLang === 'fr' ? phrasesFr : phrasesEn;
+  
+  // Sécurité si les listes ont des tailles différentes
+  if (pi >= currentPhrases.length) {
+    pi = 0;
+  }
+  
+  const phrase = currentPhrases[pi];
+  if (!deleting) {
+    el.textContent = phrase.substring(0, ci + 1);
+    ci++;
+    if (ci === phrase.length) { 
+      deleting = true; 
+      setTimeout(type, 1600); 
+      return; 
+    }
+  } else {
+    el.textContent = phrase.substring(0, ci - 1);
+    ci--;
+    if (ci === 0) { 
+      deleting = false; 
+      pi = (pi + 1) % currentPhrases.length; 
+    }
+  }
+  setTimeout(type, deleting ? 45 : 80);
+}
+type();
+
+// ── FADE IN ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ── SKILL BARS ──
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.skill-category').forEach(el => barObserver.observe(el));
+
+// ── FORM ──
+async function sendForm() {
+  const lang = document.documentElement.getAttribute('lang') || 'fr';
+  const nameId = lang === 'fr' ? 'fname' : 'fname_en';
+  const messageId = lang === 'fr' ? 'fmsg' : 'fmsg_en';
+  
+  const name = document.getElementById(nameId).value.trim();
+  const email = document.getElementById('femail').value.trim();
+  const message = document.getElementById(messageId).value.trim();
+  const successDiv = document.getElementById('form-success');
+  
+  if (!name || !email || !message) {
+    if (lang === 'fr') {
+      alert('Merci de remplir tous les champs (Nom, Email et Message).');
+    } else {
+      alert('Please fill in all fields (Name, Email and Message).');
+    }
+    return;
+  }
+  
+  // Bouton de soumission et son état de chargement
+  const btn = document.querySelector('.contact-form button');
+  const originalBtnText = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = lang === 'fr' ? 'Envoi en cours...' : 'Sending...';
+  
+  try {
+    const response = await fetch('https://formsubmit.co/ajax/abdoulayekon13@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        message: message,
+        _subject: lang === 'fr' ? 'Nouveau message de votre portfolio - ' + name : 'New portfolio message from - ' + name
+      })
+    });
+    
+    const result = await response.json();
+    
+    if (response.status === 200 || result.success) {
+      if (lang === 'fr') {
+        successDiv.textContent = '✅ Message envoyé avec succès ! Je vous répondrai rapidement.';
+      } else {
+        successDiv.textContent = '✅ Message sent successfully! I will reply to you shortly.';
+      }
+      successDiv.style.color = 'var(--accent3)';
+      successDiv.style.borderColor = 'var(--accent3)';
+      successDiv.style.background = 'rgba(16, 185, 129, 0.05)';
+      successDiv.style.display = 'block';
+      
+      // Réinitialiser les champs du formulaire
+      document.getElementById('fname').value = '';
+      document.getElementById('fname_en').value = '';
+      document.getElementById('femail').value = '';
+      document.getElementById('fmsg').value = '';
+      document.getElementById('fmsg_en').value = '';
+    } else {
+      throw new Error(result.message || (lang === 'fr' ? 'Une erreur est survenue.' : 'An error occurred.'));
+    }
+  } catch (error) {
+    console.error(error);
+    if (lang === 'fr') {
+      successDiv.textContent = '❌ Erreur lors de l\'envoi. Veuillez réessayer ou utiliser l\'email direct.';
+    } else {
+      successDiv.textContent = '❌ Error sending message. Please try again or use direct email.';
+    }
+    successDiv.style.color = '#f87171';
+    successDiv.style.borderColor = 'rgba(248, 113, 113, 0.3)';
+    successDiv.style.background = 'rgba(248, 113, 113, 0.05)';
+    successDiv.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = originalBtnText;
+  }
+}
+</script>
+
+</body>
+</html>
